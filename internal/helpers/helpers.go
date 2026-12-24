@@ -31,7 +31,7 @@ func MakeTimestamp() int64 {
 func FatalServiceError(err error, ignoreServiceErrors bool) {
 	if ld.IsTransient(err) {
 		if ignoreServiceErrors {
-			log.Error.Fatal(fmt.Errorf("%w\n Ignoring error and exiting", err))
+			log.Error.Printf("%s\n Ignoring error and exiting", err)
 			os.Exit(0)
 		}
 		err = fmt.Errorf("%w\n Add the --ignoreServiceErrors flag to ignore this error", err)
